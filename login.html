@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Health Insurance</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+           font-family: "Segoe UI", sans-serif; background: #e8f3f1; color: #17322e; }
+    main { width: 100%; max-width: 380px; background: #fff; padding: 32px; border-radius: 12px;
+           box-shadow: 0 8px 30px rgba(15, 80, 70, .15); }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; color: #0b6b5d; }
+    p { margin: 0 0 20px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input { width: 100%; padding: 11px; margin-bottom: 16px; font-size: 1rem;
+            border: 1px solid #8aa5a0; border-radius: 8px; }
+    button { width: 100%; padding: 12px; font-size: 1rem; font-weight: 600; color: #fff;
+             background: #0b6b5d; border: 0; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #08564b; }
+    input:focus-visible, button:focus-visible { outline: 3px solid #6cc5b6; outline-offset: 1px; }
+    #message { min-height: 1.4em; margin: 14px 0 0; color: #b3261e; }
+    #message.success { color: #0b6b5d; }
+    .demo { margin: 12px 0 0; font-size: .85rem; color: #4d6763; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Health Insurance</h1>
+    <p>Log in to your account</p>
+    <form id="login">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button>Log in</button>
+      <p id="message" role="status"></p>
+    </form>
+    <p class="demo">Demo login: demo@example.com / demo123</p>
+  </main>
+  <script>
+    // Demo only: anyone can read this check. Real logins must be verified on a server.
+    const DEMO = { email: "demo@example.com", password: "demo123" };
+    const message = document.getElementById("message");
+
+    document.getElementById("login").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+      const ok = email === DEMO.email && password === DEMO.password;
+      message.classList.toggle("success", ok);
+      message.textContent = ok ? "Login successful. Welcome!" : "Incorrect email or password.";
+    });
+  </script>
+</body>
+</html>
