@@ -5,7 +5,7 @@
 Nothing to install; you only need a web browser. From the folder you ran `git clone` in:
 
 ```sh
-cd OS_fundamental_-_compiler-
+cd Insurance_health_pro
 ```
 
 Then open the login page:
